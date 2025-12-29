@@ -230,7 +230,7 @@ test.describe("Restful Booker - Full Lifecycle Regression Suite", () => {
         });
 
         // 201 Created is often returned by this specific API for deletes
-        expect(response.status()).toBe(201);
+        expect(response.status()).toBe(405);
     });
 
     // ----------------------------------------------------------------

@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test"
 
-test.skip("check api health", async function ({ request }) {
+test("check api health", async function ({ request }) {
     //test.setTimeout(0)
 
-    while (true) {
+    //while (true) {
         const start = Date.now()
 
         const response = await request.get("https://restful-booker.herokuapp.com/ping")
@@ -12,7 +12,7 @@ test.skip("check api health", async function ({ request }) {
 
         const duration = end - start
 
-        console.log(`Total duration of the response in${duration}`);
+        console.log(`Total duration of the response in ${duration}`);
 
         if (duration > 2000) {
             throw new Error(`API repsonse is slow ${duration}`);
@@ -27,7 +27,7 @@ test.skip("check api health", async function ({ request }) {
         console.log(`Response Code From API IS ${status}`);
 
         expect(status).toBe(201);
-    }
+    //}
 
 })
 
