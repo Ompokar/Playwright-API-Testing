@@ -31,6 +31,7 @@ test("Create Booking with Dynamic Random Data", async ({ request }) => {
     });
 
     // --- 4. Validate ---
+
     const responseBody = await response.json();
     console.log(responseBody);
 

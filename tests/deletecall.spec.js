@@ -18,10 +18,10 @@ test("Delete Booking Example", async ({ request }) => {
             "totalprice": 111,
             "depositpaid": true,
             "additionalneeds": "DeleteMe",
-            "bookingdates": { 
-                                 "checkin": "2024-01-01",
-                                 "checkout": "2024-02-01"
-                            }
+            "bookingdates": {
+                "checkin": "2024-01-01",
+                "checkout": "2024-02-01"
+            }
         }
     });
     const bookingId = (await createResp.json()).bookingid;
@@ -38,7 +38,7 @@ test("Delete Booking Example", async ({ request }) => {
     // --- 4. Validate Delete Status ---
     // restful-booker returns '201 Created' for a successful delete
     console.log("Delete Status: " + deleteResp.status());
-    expect(deleteResp.status()).toBe(201); 
+    expect(deleteResp.status()).toBe(201);
 
     // --- 5. Verify it is actually gone (Double Check) ---
     // If we try to GET that ID now, it should return 404 Not Found

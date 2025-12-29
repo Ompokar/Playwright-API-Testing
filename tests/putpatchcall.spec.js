@@ -24,7 +24,7 @@ test("PUT and PATCH dynamic example with Full Logging", async function ({ reques
         "totalprice": 1212,
         "depositpaid": false,
         "bookingdates": { "checkin": "2018-01-01", "checkout": "2019-01-01" },
-        "additionalneeds": "Breakfast"
+        "additionalneeds": "Breakfast" 
     }
 
     const newbookingresponse = await request.post("https://restful-booker.herokuapp.com/booking", {

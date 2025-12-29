@@ -9,6 +9,8 @@ let dynamicLastName;
 
 test.describe("Booking Management API Suite", () => {
 
+    test.describe.configure({ mode: 'serial' });
+
     // --- HOOK: Run ONCE before tests start ---
     test.beforeAll(async ({ request }) => {
         console.log(">>> SETUP: Generating Auth Token...");
@@ -39,7 +41,7 @@ test.describe("Booking Management API Suite", () => {
 
         const json = await response.json();
         bookingId = json.bookingid; // SAVE ID for the next test
-        
+
         console.log(`Booking Created with ID: ${bookingId}`);
         expect(response.status()).toBe(200);
         expect(json.booking.firstname).toBe(dynamicFirstName);
@@ -48,7 +50,7 @@ test.describe("Booking Management API Suite", () => {
     // --- TEST 2: Update the Booking (Uses ID from Test 1) ---
     test("Update the created booking", async ({ request }) => {
         console.log(`Updating Booking ID: ${bookingId}`);
-        
+
         const response = await request.patch(`https://restful-booker.herokuapp.com/booking/${bookingId}`, {
             headers: {
                 "Content-Type": "application/json",

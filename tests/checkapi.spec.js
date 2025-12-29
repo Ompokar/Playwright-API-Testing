@@ -1,33 +1,29 @@
-import {test, expect} from "@playwright/test"
+import { test, expect } from "@playwright/test"
 
-test.skip("check api health",async function ({request})
-{
+test.skip("check api health", async function ({ request }) {
     //test.setTimeout(0)
 
-    while(true)
-    {
-        const start=Date.now()
+    while (true) {
+        const start = Date.now()
 
-        const response=await request.get("https://restful-booker.herokuapp.com/ping")
+        const response = await request.get("https://restful-booker.herokuapp.com/ping")
 
-        const end=Date.now()
+        const end = Date.now()
 
-        const duration=end-start
+        const duration = end - start
 
         console.log(`Total duration of the response in${duration}`);
 
-        if(duration>2000)
-        {
+        if (duration > 2000) {
             throw new Error(`API repsonse is slow ${duration}`);
         }
 
-        else
-        {
+        else {
             console.log(`Total duration of the response is ${duration}`);
         }
 
-        const status=response.status()
-    
+        const status = response.status()
+
         console.log(`Response Code From API IS ${status}`);
 
         expect(status).toBe(201);
@@ -37,7 +33,7 @@ test.skip("check api health",async function ({request})
 
 
 test("Check API Health and Performance", async ({ request }) => {
-    
+
     // 1. Capture Start Time
     const start = Date.now();
 

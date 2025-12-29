@@ -1,14 +1,11 @@
-
-    {
-      "firstname": "Selenium",
-      "lastname": "Restassure",
-      "totalprice": 250,
-      "depositpaid": true,
-      "bookingdates": {
+{
+    "firstname": "Selenium",
+    "lastname": "Restassure",
+    "totalprice": 250,
+    "depositpaid": true,
+    "bookingdates": {
         "checkin": "2018-01-01",
         "checkout": "2019-01-01"
-      },
-      "additionalneeds": "Nothing"
-    }
-  
-  
+    },
+    "additionalneeds": "Nothing"
+}
